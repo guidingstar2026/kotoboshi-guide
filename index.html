@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ことぼし 使い方ガイド</title>
+<meta name="description" content="ことぼし ― 星を、自分の言葉で読む。はじめての準備と、毎日の使い方。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--tsu:#b3123b;--ink:#1f1a22;--sub:#5e5662;--line:#ece4e8;--soft:#fdf4f6;--leaf:#2f5d50;--wash:#f6f3f4}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.02em}
+h1,h2,h3{font-family:"Shippori Mincho",serif;font-weight:500;line-height:1.4;margin:0}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{background:var(--soft);border-bottom:1px solid var(--line);padding:36px 0 32px}
+.brand{color:var(--tsu);font-family:"Shippori Mincho",serif;letter-spacing:.3em;font-size:15px;margin:0}
+.brand small{letter-spacing:.08em;color:var(--sub);font-size:13px;margin-left:6px}
+h1{font-size:30px;margin:10px 0 12px}
+.lead{margin:0 0 18px}
+.btn{display:block;text-align:center;background:var(--tsu);color:#fff;text-decoration:none;border-radius:999px;padding:14px 20px;font-weight:500;letter-spacing:.06em}
+.btn.ghost{background:#fff;color:var(--tsu);border:1px solid var(--tsu);margin-top:10px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{font-size:14px;color:var(--tsu);border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;text-decoration:none}
+section{padding:36px 0 8px}
+h2{font-size:23px;margin-bottom:6px}
+h2 .n{color:var(--tsu);margin-right:8px}
+.note{color:var(--sub);font-size:15px;margin:4px 0 16px}
+.box{background:var(--wash);border-radius:14px;padding:14px 16px;margin:14px 0}
+.box b{color:var(--tsu);font-weight:500}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;border-top:1px solid var(--line);padding:20px 0}
+ol.steps>li:first-child{border-top:0}
+.st{display:flex;gap:12px;align-items:flex-start}
+.st::before{content:counter(s);flex:0 0 30px;height:30px;border-radius:50%;background:var(--tsu);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+.st p{margin:0}
+.st strong{font-weight:500;color:var(--tsu)}
+.shot{display:block;width:100%;max-width:300px;margin:14px auto 0;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px rgb(0 0 0/.06)}
+.hint{font-size:14px;color:var(--sub);margin:8px 0 0 42px}
+.three{display:grid;gap:12px;margin:12px 0}
+.three div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.three b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:19px;color:var(--tsu);display:block}
+.faq dt{font-weight:500;margin-top:16px}
+.faq dd{margin:4px 0 0;color:var(--sub)}
+.end{font-family:"Shippori Mincho",serif;text-align:center;font-size:19px;margin:28px 0 8px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 40px;color:var(--sub);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="brand">ことぼし<small>― 星を、自分の言葉で読む</small></p>
+  <h1>使い方ガイド</h1>
+  <p class="lead">今日あったことや気持ちを話すと、あなたの星から返事が来るページです。占いではなく、自分の星を、自分の言葉で読む練習帳です。</p>
+  <a class="btn" href="https://claude.ai/artifact/Y3AeWq5c98jkJPk4dft5uX">ことぼしを開く</a>
+  <nav><a href="#prep">用意するもの</a><a href="#account">はじめの準備</a><a href="#birth">生まれた日を入れる</a><a href="#home">ホーム画面に置く</a><a href="#daily">毎日の使い方</a><a href="#help">困ったとき</a></nav>
+</div></header>
+
+<main class="wrap">
+<section id="prep">
+  <h2>用意するもの</h2>
+  <ul>
+    <li><b>Claude（クロード）の無料アカウント</b>：AIと話せるサービスです。ことぼしの返事は、Claudeが書いています。作り方は、このあと写真つきで説明します。</li>
+    <li><b>生まれた日・時刻・場所</b>：時刻は、母子手帳に書いてあることが多いです。分からなくても使えます。</li>
+  </ul>
+  <div class="box">アプリを入れなくても使えます。iPhoneは<b>Safari</b>、Androidは<b>Chrome</b>で開いてください。</div>
+</section>
+
+<section id="account">
+  <h2><span class="n">1</span>Claudeの無料アカウントを作る</h2>
+  <p class="note">はじめの一回だけです。5分ほどで終わります。画面の上に出る「Claude by Anthropic　入手」は、アプリの案内です。右の × で閉じて大丈夫です。</p>
+  <ol class="steps">
+    <li><div class="st"><p>メールの「ことぼしを開く」を押すと、この画面が出ます。<strong>Googleで続ける</strong>、<strong>Appleで続ける</strong>、メールアドレス、のどれかを選びます。ふだん使っているもので大丈夫です。</p></div><img class="shot" src="img/s1.jpg" alt="Claudeのサインイン画面" loading="lazy"></li>
+    <li><div class="st"><p>Googleを選んだ場合は、使うアカウントを選びます。</p></div><img class="shot" src="img/s2.jpg" alt="Googleのアカウント選択画面" loading="lazy"></li>
+    <li><div class="st"><p><strong>次へ</strong>を押します。</p></div><img class="shot" src="img/s3.jpg" alt="Googleでログインの確認画面" loading="lazy"></li>
+    <li><div class="st"><p>上のチェック（利用規約と18歳以上の確認）を入れて、<strong>アカウントを作成</strong>を押します。下のチェック（お知らせメール）は、入れなくても大丈夫です。</p></div><img class="shot" src="img/s4.jpg" alt="アカウントを作成しましょうの画面" loading="lazy"></li>
+    <li><div class="st"><p>プランの画面では、<strong>Claudeを無料で使う</strong>を押します。お金はかかりません。</p></div><img class="shot" src="img/s5.jpg" alt="プランの画面" loading="lazy"></li>
+    <li><div class="st"><p>アプリの案内は、<strong>スキップ</strong>を押します。</p></div><img class="shot" src="img/s6.jpg" alt="アプリでClaudeをもっと便利にの画面" loading="lazy"></li>
+    <li><div class="st"><p><strong>続ける</strong>を押します。真ん中のスイッチは、どちらでも大丈夫です。</p></div><img class="shot" src="img/s7.jpg" alt="初回のチャットの前にの画面" loading="lazy"></li>
+    <li><div class="st"><p>呼んでほしい名前を入れて、<strong>続ける</strong>を押します。ニックネームで大丈夫です。</p></div><img class="shot" src="img/s8.jpg" alt="お名前を教えてくださいの画面" loading="lazy"></li>
+    <li><div class="st"><p>「どのような仕事をされていますか？」の画面は、どれを選んでも大丈夫です。チャットの画面になったら、アカウントの準備はおしまいです。</p></div><img class="shot" src="img/s9.jpg" alt="どのような仕事をされていますかの画面" loading="lazy"></li>
+    <li><div class="st"><p><strong>メールに戻って、「ことぼしを開く」をもう一度押します。</strong>この画面が出たら、準備はおしまいです。</p></div><img class="shot" src="img/s10.jpg" alt="ことぼしのページ" loading="lazy"><p class="hint">Claudeの画面のままでは、ことぼしは開きません。必ず、メールのリンクから開き直してください。</p></li>
+  </ol>
+</section>
+
+<section id="birth">
+  <h2><span class="n">2</span>生まれた日を入れる</h2>
+  <p class="note">これも、はじめの一回だけです。</p>
+  <ol class="steps">
+    <li><div class="st"><p>呼び名、生年月日、生まれた時刻、生まれた都道府県と市区町村を、上から順に入れます。</p></div></li>
+    <li><div class="st"><p>時刻が分からないときは、<strong>時刻がわからない</strong>にチェックします。</p></div></li>
+    <li><div class="st"><p>赤い<strong>星の位置を出す</strong>を押します。円の図が出たら、準備はおしまい。次からは、開くだけで続きから使えます。</p></div></li>
+  </ol>
+</section>
+
+<section id="home">
+  <h2><span class="n">3</span>ホーム画面に置く</h2>
+  <p class="note">置いておくと、次からすぐ開けます。</p>
+  <div class="box"><b>iPhone</b>：Safariでことぼしを開き、画面下の共有ボタン（四角から上向きの矢印）を押します。「ホーム画面に追加」を選んで、「追加」を押します。</div>
+  <div class="box"><b>Android</b>：Chromeでことぼしを開き、右上の「︙」を押します。「ホーム画面に追加」を選んで、「追加」を押します。</div>
+</section>
+
+<section id="daily">
+  <h2>毎日やるのは、3つだけ</h2>
+  <div class="three">
+    <div><b>1　話す</b>「いまの話」の欄に書いて「送る」。「なんか疲れた」の一行でも、ちゃんと返事が来ます。</div>
+    <div><b>2　星を押す</b>返事の下に並ぶ「木星」のようなボタンが星です。押すと、その星の説明が読めます。円の図の星も押せます。</div>
+    <div><b>3　終わる</b>緑の線の「今日はここで終わる」を押します。1往復でも、ちゃんと一回です。</div>
+  </div>
+  <p class="note">ほかのボタン（ストック、会話のログなど）は、気になったら押してみてください。押しても、何も壊れません。</p>
+</section>
+
+<section id="help">
+  <h2>困ったとき</h2>
+  <dl class="faq">
+    <dt>送っても返事が来ない</dt><dd>Claudeにサインインしているか確かめます。メールアプリの中でページが開いているときは、右下や右上のマークから「Safariで開く」（Androidは「Chromeで開く」）を選んで、開き直してください。</dd>
+    <dt>「少し混み合っています」と出る</dt><dd>無料のClaudeは、使える回数に上限があります。何時間かおいてから、もう一度送ってください。一日に何度も話すより、朝か夜に一回くらいがちょうどいいペースです。</dd>
+    <dt>スマホを変えたら、前の話が見えない</dt><dd>前と同じClaudeのアカウントでサインインすれば、続きが見られます。</dd>
+    <dt>星の意味がしっくりこない</dt><dd>それで大丈夫です。意味は見立てなので、置いておきます。</dd>
+    <dt>話した内容は、誰かに見られる？</dt><dd>あなたにしか見えません。作った人にも見えません。</dd>
+  </dl>
+  <p class="end">大きな光じゃなくていい。<br>足元が見えるくらいの明かりで。</p>
+  <a class="btn" href="https://claude.ai/artifact/Y3AeWq5c98jkJPk4dft5uX">ことぼしを開く</a>
+</section>
+</main>
+<footer>ことぼし ― 星を、自分の言葉で読む<br>© 2026 GUIDING STAR　白伊つばき</footer>
+</body>
+</html>
