@@ -44,6 +44,8 @@ ol.steps>li:first-child{border-top:0}
 .faq dd{margin:4px 0 0;color:var(--sub)}
 .end{font-family:"Shippori Mincho",serif;text-align:center;font-size:19px;margin:28px 0 8px}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 40px;color:var(--sub);font-size:13px;text-align:center}
+.btn+.btn{margin-top:10px}.back{display:inline-block;margin:18px 0 0;color:var(--tsu);font-size:15px}
+.prep dt{font-weight:500;margin-top:12px}.prep dd{margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -51,40 +53,28 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 40px;colo
   <p class="brand">ことぼし<small>― 星を、自分の言葉で読む</small></p>
   <h1>使い方ガイド</h1>
   <p class="lead">今日あったことや気持ちを話すと、あなたの星から返事が来るページです。占いではなく、自分の星を、自分の言葉で読む練習帳です。</p>
-  <a class="btn" href="https://claude.ai/artifact/Y3AeWq5c98jkJPk4dft5uX">ことぼしを開く</a>
-  <nav><a href="#prep">用意するもの</a><a href="#account">はじめの準備</a><a href="#birth">生まれた日を入れる</a><a href="#home">ホーム画面に置く</a><a href="#daily">毎日の使い方</a><a href="#help">困ったとき</a></nav>
+  <nav><a href="#prep">用意するもの</a><a href="#account">アカウント</a><a href="#birth">生まれた日を入れる</a><a href="#home">ホーム画面に置く</a><a href="#daily">毎日の使い方</a><a href="#help">困ったとき</a></nav>
 </div></header>
 
 <main class="wrap">
 <section id="prep">
   <h2>用意するもの</h2>
-  <ul>
-    <li><b>Claude（クロード）の無料アカウント</b>：AIと話せるサービスです。ことぼしの返事は、Claudeが書いています。作り方は、このあと写真つきで説明します。</li>
-    <li><b>生まれた日・時刻・場所</b>：時刻は、母子手帳に書いてあることが多いです。分からなくても使えます。</li>
-  </ul>
+  <dl class="prep">
+    <dt>Claude（クロード）の無料アカウント</dt><dd>ClaudeはAIです。ことぼしの返事は、Claudeが書いています。</dd>
+    <dt>生まれた日・時刻・場所</dt><dd>時刻は、母子手帳に書いてあることが多いです。分からなくても使えます。</dd>
+  </dl>
   <div class="box">アプリを入れなくても使えます。iPhoneは<b>Safari</b>、Androidは<b>Chrome</b>で開いてください。</div>
 </section>
 
 <section id="account">
   <h2><span class="n">1</span>Claudeの無料アカウントを作る</h2>
-  <p class="note">はじめの一回だけです。5分ほどで終わります。画面の上に出る「Claude by Anthropic　入手」は、アプリの案内です。右の × で閉じて大丈夫です。</p>
-  <ol class="steps">
-    <li><div class="st"><p>メールの「ことぼしを開く」を押すと、この画面が出ます。<strong>Googleで続ける</strong>、<strong>Appleで続ける</strong>、メールアドレス、のどれかを選びます。ふだん使っているもので大丈夫です。</p></div><img class="shot" src="img/s1.jpg" alt="Claudeのサインイン画面" loading="lazy"></li>
-    <li><div class="st"><p>Googleを選んだ場合は、使うアカウントを選びます。</p></div><img class="shot" src="img/s2.jpg" alt="Googleのアカウント選択画面" loading="lazy"></li>
-    <li><div class="st"><p><strong>次へ</strong>を押します。</p></div><img class="shot" src="img/s3.jpg" alt="Googleでログインの確認画面" loading="lazy"></li>
-    <li><div class="st"><p>上のチェック（利用規約と18歳以上の確認）を入れて、<strong>アカウントを作成</strong>を押します。下のチェック（お知らせメール）は、入れなくても大丈夫です。</p></div><img class="shot" src="img/s4.jpg" alt="アカウントを作成しましょうの画面" loading="lazy"></li>
-    <li><div class="st"><p>プランの画面では、<strong>Claudeを無料で使う</strong>を押します。お金はかかりません。</p></div><img class="shot" src="img/s5.jpg" alt="プランの画面" loading="lazy"></li>
-    <li><div class="st"><p>アプリの案内は、<strong>スキップ</strong>を押します。</p></div><img class="shot" src="img/s6.jpg" alt="アプリでClaudeをもっと便利にの画面" loading="lazy"></li>
-    <li><div class="st"><p><strong>続ける</strong>を押します。真ん中のスイッチは、どちらでも大丈夫です。</p></div><img class="shot" src="img/s7.jpg" alt="初回のチャットの前にの画面" loading="lazy"></li>
-    <li><div class="st"><p>呼んでほしい名前を入れて、<strong>続ける</strong>を押します。ニックネームで大丈夫です。</p></div><img class="shot" src="img/s8.jpg" alt="お名前を教えてくださいの画面" loading="lazy"></li>
-    <li><div class="st"><p>「どのような仕事をされていますか？」の画面は、どれを選んでも大丈夫です。チャットの画面になったら、アカウントの準備はおしまいです。</p></div><img class="shot" src="img/s9.jpg" alt="どのような仕事をされていますかの画面" loading="lazy"></li>
-    <li><div class="st"><p><strong>メールに戻って、「ことぼしを開く」をもう一度押します。</strong>この画面が出たら、準備はおしまいです。</p></div><img class="shot" src="img/s10.jpg" alt="ことぼしのページ" loading="lazy"><p class="hint">Claudeの画面のままでは、ことぼしは開きません。必ず、メールのリンクから開き直してください。</p></li>
-  </ol>
+  <p class="note">もう持っている人は、2へ進んでください。まだの人は、写真つきの作り方を見ながら作ります。5分ほどで終わります。</p>
+  <a class="btn ghost" href="account.html">無料アカウントの作り方を見る</a>
 </section>
 
 <section id="birth">
   <h2><span class="n">2</span>生まれた日を入れる</h2>
-  <p class="note">これも、はじめの一回だけです。</p>
+  <p class="note">これも、はじめの一回だけです。ことぼしを開くと、いちばん上に入力する欄があります。ことぼしは、このページのいちばん下のボタンか、メールのリンクから開けます。</p>
   <ol class="steps">
     <li><div class="st"><p>呼び名、生年月日、生まれた時刻、生まれた都道府県と市区町村を、上から順に入れます。</p></div></li>
     <li><div class="st"><p>時刻が分からないときは、<strong>時刻がわからない</strong>にチェックします。</p></div></li>
