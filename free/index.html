@@ -481,18 +481,15 @@ const HW=['',['自分自身','自分自身のあり方や、ふるまいの中�
 const SL={aries:['つい先に走って、ひとりで背負いがち','誰も言えないときに、最初の一歩を出せる'],taurus:['頑固、なかなか変われないと感じやすい','ブレずに待てる。「ここだ」で動ける'],gemini:['飽きっぽい、一つに絞れないと感じやすい','いくつもの本物を、同時に生きられる'],cancer:['おせっかいで、損をしやすい','困っている人を放っておけない優しさ'],leo:['人前での失敗が、深くこたえる','何度でも立ち上がる、その姿で場を照らす'],virgo:['細かい、厳しいと思われやすい','誰よりも「良くしたい」と願える'],libra:['決められない、合わせすぎる','両方の価値が見えるから、公平でいられる'],scorpio:['しつこい、こわいと思われやすい','大事な一点を見抜く観察力'],sagittarius:['明るくふるまって、しんどさを隠しがち','本音を知ったうえでの、ほんものの明るさ'],capricorn:['背負いすぎて、焦りやすい','時間をかけて、確かなものを積み上げる'],aquarius:['伝わらない、浮いてると感じやすい','みんなと違う場所から、新しい形を見せる'],pisces:['人の気持ちを背負って、疲れやすい','言葉にならないものを感じ取り、つながる力']};
 const HL=['',['人の目が気になりやすい','そこにいるだけで印象に残る'],['お金や持ち物の不安が出やすい','自分の才能を形にして、価値に変えられる'],['考えすぎたり、言葉にとらわれたり','学ぶ力、伝える力'],['家族のことを背負いやすい','安心できる土台をつくれる'],['楽しむことに遠慮しやすい','創る力、遊ぶ力'],['頑張りすぎて、細かいことを抱えがち','毎日を整える力'],['相手に合わせすぎる','一対一で、人と深く関われる'],['抱え込んで、人に頼りにくい','深く信頼し合える'],['理想が高く、今が物足りない','視野を広げて、意味を見つけられる'],['評価が気になりやすい','社会の中で役割を果たせる'],['集団になじめない感じがする','人と人をつなぎ、未来を描ける'],['表に出しにくく、ひとりで抱えがち','自分の内側を見る力、裏方で支える力']];
 const RX=['外に出すまでに時間がかかる','内側でじっくり熟成させてから出せる'];
-const PD={sun:'自分らしさ',moon:'ほっと安心できること',mercury:'考えて、言葉にすること',venus:'好きなものを楽しむこと',mars:'やる気を燃やして動くこと',jupiter:'のびのび広がっていくこと',saturn:'時間をかけて、形にしていくこと',uranus:'型を破って、新しくなること',neptune:'夢を描き、心を通わせること',pluto:'深いところから生まれ変わること',nn:'これから伸ばしていくこと',sn:'もともと持っている得意'};
-const SD={aries:'まっすぐで、勢いのある',taurus:'五感でじっくり味わう、マイペースな',gemini:'知って、話して、つなげる、軽やかな',cancer:'身近な人を大切にする、あたたかい',leo:'堂々と自分を表現する、華やかな',virgo:'細かく気づいて、丁寧に整える',libra:'人とのバランスを大切にする',scorpio:'ひとつを深く掘り下げる',sagittarius:'遠くを目指す、自由な',capricorn:'一歩ずつ着実に積み上げる',aquarius:'ほどよい距離をとる、自分らしい',pisces:'空気を感じ取る、やさしい'};
+const PV={sun:'自分らしさを輝かせる',moon:'安心できる場所をつくる',mercury:'考えて言葉にする',venus:'好きなものを楽しむ',mars:'やる気を燃やして動く',jupiter:'世界を広げていく',saturn:'時間をかけて形にしていく',uranus:'型を破って新しくする',neptune:'夢を描き、心を通わせる',pluto:'深いところから生まれ変わる',nn:'これから伸びていく',sn:'もともとの得意を発揮する'};
+const SA={aries:'まっすぐ、勢いよく',taurus:'五感でじっくり味わいながら、マイペースに',gemini:'知って、話して、つなげながら、軽やかに',cancer:'身近な人を大切にしながら、あたたかく',leo:'堂々と自分を表現しながら、華やかに',virgo:'細かく気づいて、丁寧に',libra:'人とのバランスをとりながら',scorpio:'ひとつを深く掘り下げて',sagittarius:'遠くを目指して、自由に',capricorn:'一歩ずつ、着実に',aquarius:'ほどよい距離をとって、自分らしく',pisces:'空気を感じ取りながら、やさしく'};
 function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   b.append(h('h4',null,'つなげて読むと'));
   const rx=chart.rx&&chart.rx[k];
   b.append(h('p','meta',`${BODIES[k][0]}（${PW[k][0]}）× ${SIGNS[sk][0]}（${SW[sk][0]}）${hs?` × ${hs}ハウス（${HW[hs][0]}）`:''}${rx?' × 逆行':''}`));
-  const pt=(k==='nn'||k==='sn')?'点':'星';
   const ex=h('div','ex');
-  ex.append(h('p',null,`${BODIES[k][0]}は、${PD[k]}を表す${pt}です。`));
-  ex.append(h('p',null,`あなたの${BODIES[k][0]}は${SIGNS[sk][0]}なので、${SD[sk]}形で出ます。`));
-  if(hs)ex.append(h('p',null,`${hs}ハウスにあるので、${HW[hs][1]}出やすくなります。`));
-  if(rx)ex.append(h('p',null,'逆行しているので、外に出るまでに少し時間がかかることがあります。'));
+  ex.append(h('p',null,`あなたは、${hs?HW[hs][1]+'、':''}${SA[sk]}、${PV[k]}人。`));
+  if(rx)ex.append(h('p','meta','（逆行：外に出るまでに、少し時間がかかることもあります）'));
   b.append(ex);
   const two=h('div','two2');
   const ico=svg=>{const sp=h('span','ico');sp.innerHTML=svg;return sp};
@@ -501,8 +498,7 @@ function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   const side=(cls,svg,title,i)=>{const d=h('div',cls);const hh=h('h5');hh.append(ico(svg),document.createTextNode(title));d.append(hh);
     const ul=h('ul','cl');[[SIGNS[sk][0],SL[sk][i]],hs?[hs+'ハウス',HL[hs][i]]:null,rx?['逆行',RX[i]]:null].filter(Boolean).forEach(([lb,tx])=>{const li=h('li');li.append(h('span','lb',lb),document.createTextNode(tx));ul.append(li)});d.append(ul);return d};
   two.append(side('side',STONE,'原石のとき',0),side('side lt',GEM,'宝石のとき',1));b.append(two);
-  b.append(h('p','meta','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。これは組み立て方の一例なので、自分の経験と照らして、しっくりくる言葉に言いかえてみてください。'));
-  const kv=h('div','kai');kv.append(h('p',null,'あなたの原石と宝石の話を、月1回の「原石と宝石のお話会」で聞かせてください。'),h('p','meta','月1回 · Zoomで30分ほど · 無料でご参加いただけます'));b.append(kv);return b}
+  b.append(h('p','meta','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。これは組み立て方の一例なので、自分の経験と照らして、しっくりくる言葉に言いかえてみてください。'));return b}
 function signBox(k){const S=SIGNS[k],T=STX[k],b=h('div','sec2');
   b.append(h('h4',null,`${S[0]}とは`),h('p',null,T[3]),h('p','meta',`${T[0]}のサイン · ${T[1]} · 支配星 ${T[2]}`));return b}
 function openDr(k){
