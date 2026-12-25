@@ -135,6 +135,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 .inv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .inv h3{font-size:17px;margin:0 0 4px;color:var(--tsu)}
 .inv p{margin:0;font-size:15px}
+.inv .kaid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;border:0;padding:0;background:none;border-radius:0}.kaid a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid var(--tsu);border-radius:999px;color:var(--tsu);text-decoration:none;font-size:15px;background:var(--card)}.kaid a:hover{background:var(--soft)}
 .inv .s{color:var(--sub);font-size:13px;margin-top:6px}
 .kai{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .kai p{margin:0 0 2px}
@@ -180,7 +181,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
     <div class="inv">
       <div><h3>原石と宝石のお話会</h3>
         <p>月に1回、その月の星をひとつ、このページを開きながら一緒に読みます。あなたの原石と宝石の話も、よかったら聞かせてください。</p>
-        <p class="s">月1回 · Zoomで30分ほど · 無料でご参加いただけます<br>日程は近日、メールでお知らせします。</p></div>
+        <p class="s">月1回 · Zoomで30分ほど · 無料でご参加いただけます</p><p class="s" style="margin-top:12px">日程を押すと、申し込みフォームが開きます。</p><div class="kaid" id="kaid"></div><p class="s" id="kaino"></p></div>
     </div>
   </div>
 </section>
@@ -720,6 +721,16 @@ drawWheel();
   loadAll();
 })();
 }
+
+// ---- お話会の日程：ここだけ書きかえればOK ----
+const KAI_DATES=['2027-03-10','2027-04-10','2027-05-10'];// 仮の日付
+const KAI_FORM='';// GoogleフォームのURL（事前入力のURL）。空のあいだは押しても開かない
+(function(){const box=document.getElementById('kaid');if(!box)return;const W='日月火水木金土';const t=new Date();t.setHours(0,0,0,0);
+  const list=KAI_DATES.map(d=>{const [y,m,dd]=d.split('-').map(Number);return {d,dt:new Date(y,m-1,dd)}}).filter(x=>x.dt>=t).slice(0,3);
+  if(!list.length){document.getElementById('kaino').textContent='次の日程は、近日メールでお知らせします。';return}
+  list.forEach(x=>{const lb=`${x.dt.getMonth()+1}月${x.dt.getDate()}日（${W[x.dt.getDay()]}）`;const a=document.createElement('a');a.textContent=lb;
+    if(KAI_FORM){a.href=KAI_FORM.replace('__DATE__',encodeURIComponent(lb));a.target='_blank';a.rel='noopener'}else{a.href='#';a.onclick=e=>{e.preventDefault();document.getElementById('kaino').textContent='（プレビュー）申し込みフォームは準備中です。'}}
+    box.append(a)})})();
 </script>
 </body>
 </html>
