@@ -52,7 +52,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
       <p class="lead">生まれた日を入れると、あなたのホロスコープが出ます。星を押すと、その星の意味と、原石のとき・宝石のときの読み方が読めます。</p>
       <ul class="fact"><li><b>天体の位置</b>は事実</li><li><b>意味</b>は見立て</li><li>ハンドルを握るのは、<b>あなた</b></li></ul>
           </div>
-    <div><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="ホロスコープの円"></svg>
+    <div><p class="tapme"><span>星やマークを押すと、意味が読めます</span></p><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="ホロスコープの円"></svg>
       <div class="wcap hide" id="wcap"><p id="wnote"></p><button class="chip" id="datab" type="button">データを一覧で見る</button></div></div>
   </div>
 </header>
@@ -129,20 +129,23 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 <style>
 #sample{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .smp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:760px;margin:0 auto}
-.smp .lbl{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 12px;margin:0 0 12px}
-.inv{max-width:760px;margin:22px auto 0;display:grid;gap:12px}
+.smpnote{max-width:760px;margin:0 auto 14px;color:var(--tsu);font-size:15px;line-height:1.8}
+.smpnote b{font-weight:500}
+.inv{max-width:760px;margin:22px auto 0}
 .inv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .inv h3{font-size:17px;margin:0 0 4px;color:var(--tsu)}
 .inv p{margin:0;font-size:15px}
-.inv .s{color:var(--sub);font-size:13px;margin-top:4px}
+.inv .s{color:var(--sub);font-size:13px;margin-top:6px}
 .kai{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
-.kai p{margin:0 0 2px}.kai b{color:var(--tsu);font-weight:400}
+.kai p{margin:0 0 2px}
+.tapme{text-align:center;margin:0 0 10px;color:var(--tsu);font-size:15px;font-weight:400}
+.tapme span{display:inline-block;border:1px solid var(--tsu);border-radius:999px;padding:4px 16px;background:var(--card)}
 </style>
 <section class="sec hide" id="sample">
   <div class="wrap">
+    <p class="smpnote"><b>これは会話の見本です。あなたの星ではありません。</b><br>会員になると、ここであなたの星とAIで話せます。</p>
     <div class="smp">
-      <h2 style="font-size:19px;margin:0 0 8px">AIとの対話</h2>
-      <span class="lbl">これは見本の会話です（あなたの星ではありません）</span>
+      <h2 style="font-size:19px;margin:0 0 12px">AIとの対話（見本）</h2>
       <div class="msgs">
         <div class="m u">今日も頼まれた仕事を断れなくて、夜まで作業してた。なんで私、いつもこうなんだろう。</div>
         <div class="m a">断れなかったんですね。夜まで作業して、体も気持ちも疲れていると思います。まず、それだけ頑張った日だった、ということは置いておきましょう。
@@ -158,10 +161,8 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
     </div>
     <div class="inv">
       <div><h3>原石と宝石のお話会</h3>
-        <p>月に1回、その月の星をひとつ、このページを開きながら一緒に読みます。あなたの原石の話も、よかったら聞かせてください。</p>
-        <p class="s">Zoom · 前半30分は、どなたでも無料（協力費は任意）　次回の日程は、近日お知らせします</p></div>
-      <div><h3>あなたの星と、AIで話す</h3>
-        <p>会員になると、ここであなたの星とAIで話せます。</p></div>
+        <p>月に1回、その月の星をひとつ、このページを開きながら一緒に読みます。あなたの原石と宝石の話も、よかったら聞かせてください。</p>
+        <p class="s">月1回 · Zoomで30分ほど · 無料でご参加いただけます<br>日程は近日、メールでお知らせします。</p></div>
     </div>
   </div>
 </section>
@@ -242,7 +243,7 @@ footer{padding:24px 0 40px;color:var(--sub);font-size:13px}
 </style>
 <div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="drt"><div class="dr" id="dr"></div></div>
 
-<footer><div class="wrap"><p class="about" style="margin:0 0 14px">ことぼし ― 星を、自分の言葉で読む<br>言（こと）と星（ほし）を重ねた名前。<br>ことぼし（小灯）は、もともと小さなともしびのこと。<br>自分の言葉で、自分の星に明かりを灯すページです。</p>原石と宝石の読み方 © 白伊つばき（GUIDING STAR） · 無料版（試作）。星の位置は天文計算による事実、解釈は見立てです。ドラゴンヘッドは平均値、ハウスはプラシーダス方式で計算しています。市区町村の位置は「Geolonia 住所データ」（CC BY 4.0）をもとに、町丁目の中央値から求めています。時刻は当時の日本時間として計算しています（1948〜51年の夏時間は考慮していません）。</div></footer>
+<footer><div class="wrap"><p class="about" style="margin:0">ことぼし ― 言（こと）と星（ほし）で、自分の星に明かりを灯すページ<br>© 白伊つばき（GUIDING STAR） · 星の位置は天文計算による事実、解釈は見立てです。<br>市区町村の位置は「Geolonia 住所データ」（CC BY 4.0）をもとにしています。</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
@@ -434,7 +435,7 @@ function todayKeys(){const d=new Date();d.setHours(0,0,0,0);const t0=d.getTime()
   sessions.forEach(s=>{if((s.ts||0)>=t0)(s.stars||[]).forEach(k=>set.add(k))});if(cur&&cur.ts>=t0)(cur.stars||[]).forEach(k=>set.add(k));
   return [...set].filter(k=>BODIES[k]||SIGNS[k]).sort((a,b)=>(BODIES[a]?BK.indexOf(a):100+SK.indexOf(a))-(BODIES[b]?BK.indexOf(b):100+SK.indexOf(b)))}
 function renderMine(){const ks=todayKeys();
-  lit=new Set(ks);if(chart){drawWheel();$('wcap').classList.remove('hide');$('wnote').textContent='星やマークを押すと、意味が読めます。'+(profile&&profile.nt?'時刻がわからないので、ASCとMCは出していません。月は正午の位置で、サインが前後することがあります。':'')}}
+  lit=new Set(ks);if(chart){drawWheel();$('wcap').classList.remove('hide');$('wnote').textContent=''+(profile&&profile.nt?'時刻がわからないので、ASCとMCは出していません。月は正午の位置で、サインが前後することがあります。':'')}}
 function renderBars(){return;
   const n={};sessions.forEach(s=>(s.stars||[]).forEach(k=>{if(BODIES[k])n[k]=(n[k]||0)+1}));
   const arr=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,8),box=$('bars');box.innerHTML='';
@@ -480,7 +481,7 @@ const SL={aries:['つい先に走って、ひとりで背負いがち','誰も�
 const HL=['',['人の目が気になりやすい','そこにいるだけで印象に残る'],['お金や持ち物の不安が出やすい','自分の才能を形にして、価値に変えられる'],['考えすぎたり、言葉にとらわれたり','学ぶ力、伝える力'],['家族のことを背負いやすい','安心できる土台をつくれる'],['楽しむことに遠慮しやすい','創る力、遊ぶ力'],['頑張りすぎて、細かいことを抱えがち','毎日を整える力'],['相手に合わせすぎる','一対一で、人と深く関われる'],['抱え込んで、人に頼りにくい','深く信頼し合える'],['理想が高く、今が物足りない','視野を広げて、意味を見つけられる'],['評価が気になりやすい','社会の中で役割を果たせる'],['集団になじめない感じがする','人と人をつなぎ、未来を描ける'],['表に出しにくく、ひとりで抱えがち','自分の内側を見る力、裏方で支える力']];
 const RX=['外に出すまでに時間がかかる','内側でじっくり熟成させてから出せる'];
 function comboBox(k,sk,hs){const b=h('div','sec2 combo');
-  b.append(h('h4',null,'読み方の例'));
+  b.append(h('h4',null,'つなげて読むと'));
   b.append(h('p','meta',`${BODIES[k][0]}（${PW[k][0]}）× ${SIGNS[sk][0]}（${SW[sk][0]}）${hs?` × ${hs}ハウス（${HW[hs][0]}）`:''}${chart.rx&&chart.rx[k]?' × 逆行':''}`));
   b.append(h('p','ex',`あなたの${BODIES[k][0]}は、${hs?HW[hs][1]+'、':''}${PW[k][1]}。そのスタイルは、${SW[sk][1]}。`));
   const rx=chart.rx&&chart.rx[k];
@@ -492,7 +493,7 @@ function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   const a=h('div','side');const ha=h('h5');ha.append(ico(STONE),document.createTextNode('原石のとき'));a.append(ha,h('p',null,sh.join('。')+'。'));
   const c=h('div','side lt');const hc=h('h5');hc.append(ico(GEM),document.createTextNode('宝石のとき'));c.append(hc,h('p',null,li.join('。')+'。'));
   two.append(a,c);b.append(two);
-  b.append(h('p','meta','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。これは組み立て方の一例なので、自分の経験と照らして、しっくりくる言葉に言いかえてみてください。'));const kv=h('div','kai');kv.append(h('p',null,'あなたの原石の話、「原石と宝石のお話会」で聞かせてください。'),h('p','meta','月1回 · Zoom · 前半30分は無料　次回の日程は、近日お知らせします'));b.append(kv);return b}
+  b.append(h('p','meta','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。これは組み立て方の一例なので、自分の経験と照らして、しっくりくる言葉に言いかえてみてください。'));const kv=h('div','kai');kv.append(h('p',null,'あなたの原石と宝石の話を、月1回の「原石と宝石のお話会」で聞かせてください。'),h('p','meta','月1回 · Zoomで30分ほど · 無料でご参加いただけます'));b.append(kv);return b}
 function signBox(k){const S=SIGNS[k],T=STX[k],b=h('div','sec2');
   b.append(h('h4',null,`${S[0]}とは`),h('p',null,T[3]),h('p','meta',`${T[0]}のサイン · ${T[1]} · 支配星 ${T[2]}`));return b}
 function openDr(k){
