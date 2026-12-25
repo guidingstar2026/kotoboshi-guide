@@ -135,12 +135,31 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 .inv div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .inv h3{font-size:17px;margin:0 0 4px;color:var(--tsu)}
 .inv p{margin:0;font-size:15px}
+.inv .kaid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;border:0;padding:0;background:none;border-radius:0}.kaid a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid var(--tsu);border-radius:999px;color:var(--tsu);text-decoration:none;font-size:15px;background:var(--card)}.kaid a:hover{background:var(--soft)}
 .inv .s{color:var(--sub);font-size:13px;margin-top:6px}
 .kai{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .kai p{margin:0 0 2px}
 .tapme{text-align:center;margin:0 0 10px;color:var(--tsu);font-size:15px;font-weight:400}
 .tapme span{display:inline-block;border:1px solid var(--tsu);border-radius:999px;padding:4px 16px;background:var(--card)}
 </style>
+<style>
+#core{padding:32px 0}
+.core{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--tsu);border-radius:20px;padding:22px 22px 18px}
+.core .ttl{font-size:13px;color:var(--sub);margin:0 0 2px;letter-spacing:.08em}
+.core h2{font-size:19px;margin:0 0 12px}
+.core .big{font-family:"Shippori Mincho",serif;font-size:20px;line-height:1.7;margin:0 0 14px}
+.core .big b{color:var(--tsu);font-weight:500}
+.core .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.core .two2{grid-template-columns:minmax(0,1fr)}}
+.core .side{border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.core .side.lt{border-color:var(--tsu)}
+.core h5{margin:0 0 4px;font-size:14px;font-weight:400}
+.core .side.lt h5{color:var(--tsu)}
+.core .side p{margin:0;font-size:15px}
+.core .world{font-family:"Shippori Mincho",serif;font-size:18px;margin:0 0 8px;color:var(--leaf)}
+.core .more{color:var(--sub);font-size:14px;margin:14px 0 0}
+</style>
+<section class="hide" id="core"><div class="wrap"><div class="core" id="corebox"></div></div></section>
 <section class="sec hide" id="sample">
   <div class="wrap">
     <p class="smpnote"><b>これは会話の見本です。あなたの星ではありません。</b><br>会員になると、ここであなたの星とAIで話せます。</p>
@@ -162,7 +181,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
     <div class="inv">
       <div><h3>原石と宝石のお話会</h3>
         <p>月に1回、その月の星をひとつ、このページを開きながら一緒に読みます。あなたの原石と宝石の話も、よかったら聞かせてください。</p>
-        <p class="s">月1回 · Zoomで30分ほど · 無料でご参加いただけます<br>日程は近日、メールでお知らせします。</p></div>
+        <p class="s">月1回 · Zoomで30分ほど · 無料でご参加いただけます</p><p class="s" style="margin-top:12px">日程を押すと、申し込みフォームが開きます。</p><div class="kaid" id="kaid"></div><p class="s" id="kaino"></p></div>
     </div>
   </div>
 </section>
@@ -392,7 +411,7 @@ function compute(){
   $('whobox').classList.remove('hide');$('formbox').classList.add('hide');
   renderLife();
   $('nudge').classList.toggle('hide',!(profile.pref!=='x'&&!profile.city));
-  $('sample').classList.remove('hide');
+  $('sample').classList.remove('hide');renderCore();
   
   drawWheel();renderMine();if(!cur)newSession();
 }
@@ -483,6 +502,16 @@ const HL=['',['人の目が気になりやすい','そこにいるだけで印�
 const RX=['外に出すまでに時間がかかる','内側でじっくり熟成させてから出せる'];
 const PV={sun:'自分らしさを輝かせる',moon:'安心できる場所をつくる',mercury:'考えて言葉にする',venus:'好きなものを楽しむ',mars:'やる気を燃やして動く',jupiter:'世界を広げていく',saturn:'時間をかけて形にしていく',uranus:'型を破って新しくする',neptune:'夢を描き、心を通わせる',pluto:'深いところから生まれ変わる',nn:'これから伸びていく',sn:'もともとの得意を発揮する'};
 const SA={aries:'まっすぐ、勢いよく',taurus:'五感でじっくり味わいながら、マイペースに',gemini:'知って、話して、つなげながら、軽やかに',cancer:'身近な人を大切にしながら、あたたかく',leo:'堂々と自分を表現しながら、華やかに',virgo:'細かく気づいて、丁寧に',libra:'人とのバランスをとりながら',scorpio:'ひとつを深く掘り下げて',sagittarius:'遠くを目指して、自由に',capricorn:'一歩ずつ、着実に',aquarius:'ほどよい距離をとって、自分らしく',pisces:'空気を感じ取りながら、やさしく'};
+
+const ONE={aries:['衝動','先駆','いま動くもの'],taurus:['固執','安定','たしかなもの'],gemini:['散漫','機知','たくさんのもの'],cancer:['過保護','養育','守るべきもの'],leo:['人目を気にする','求心','自分を中心にまわって'],virgo:['心配性','秩序','整えるべきもの'],libra:['迎合','調和','釣り合わせるもの'],scorpio:['執着','探求','深くにあるもの'],sagittarius:['逃避','拡張','まだ見ぬ遠く'],capricorn:['自責','統率','果たすべき責任'],aquarius:['隔絶','革新','更新すべきもの'],pisces:['没入','共感','ひとつづき']};
+function renderCore(){if(!chart||chart.sun==null)return;const g=sg(chart.sun),hs=houseOf(chart.sun),box=$('corebox');box.innerHTML='';
+  box.append(h('p','ttl',`太陽 · ${g.name}${hs?` · ${hs}ハウス`:''}`),h('h2',null,'あなたの原石と宝石'));
+  const big=h('p','big');const w=ONE[g.k][2];box.append(h('p','world',`世界は、${w}${w.endsWith('まわって')?'見える。':'に見える。'}`));big.innerHTML=`原石のときは、<b>${ONE[g.k][0]}</b>。<br>宝石のときは、<b>${ONE[g.k][1]}</b>。`;box.append(big);
+  const two=h('div','two2');
+  const a=h('div','side');a.append(h('h5',null,'原石のとき'),h('p',null,[SL[g.k][0],hs?HL[hs][0]:''].filter(Boolean).join('。')+'。'));
+  const c=h('div','side lt');c.append(h('h5',null,'宝石のとき'),h('p',null,[SL[g.k][1],hs?HL[hs][1]:''].filter(Boolean).join('。')+'。'));
+  two.append(a,c);box.append(two);
+  $('core').classList.remove('hide')}
 function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   b.append(h('h4',null,'つなげて読むと'));
   const rx=chart.rx&&chart.rx[k];
@@ -497,6 +526,7 @@ function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   const GEM='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 12 L10 6 L22 6 L27 12 L16 27 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 12 L27 12 M10 6 L13 12 L16 27 L19 12 L22 6 M13 12 L16 6 L19 12" fill="none" stroke="currentColor" stroke-width=".6"/></svg>';
   const side=(cls,svg,title,i)=>{const d=h('div',cls);const hh=h('h5');hh.append(ico(svg),document.createTextNode(title));d.append(hh);
     const ul=h('ul','cl');[[SIGNS[sk][0],SL[sk][i]],hs?[hs+'ハウス',HL[hs][i]]:null,rx?['逆行',RX[i]]:null].filter(Boolean).forEach(([lb,tx])=>{const li=h('li');li.append(h('span','lb',lb),document.createTextNode(tx));ul.append(li)});d.append(ul);return d};
+  if(k!=='sun')return b;
   two.append(side('side',STONE,'原石のとき',0),side('side lt',GEM,'宝石のとき',1));b.append(two);
   b.append(h('p','meta','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。これは組み立て方の一例なので、自分の経験と照らして、しっくりくる言葉に言いかえてみてください。'));return b}
 function signBox(k){const S=SIGNS[k],T=STX[k],b=h('div','sec2');
@@ -691,6 +721,16 @@ drawWheel();
   loadAll();
 })();
 }
+
+// ---- お話会の日程：ここだけ書きかえればOK ----
+const KAI_DATES=['2027-03-10','2027-04-10','2027-05-10'];// 仮の日付
+const KAI_FORM='';// GoogleフォームのURL（事前入力のURL）。空のあいだは押しても開かない
+(function(){const box=document.getElementById('kaid');if(!box)return;const W='日月火水木金土';const t=new Date();t.setHours(0,0,0,0);
+  const list=KAI_DATES.map(d=>{const [y,m,dd]=d.split('-').map(Number);return {d,dt:new Date(y,m-1,dd)}}).filter(x=>x.dt>=t).slice(0,3);
+  if(!list.length){document.getElementById('kaino').textContent='次の日程は、近日メールでお知らせします。';return}
+  list.forEach(x=>{const lb=`${x.dt.getMonth()+1}月${x.dt.getDate()}日（${W[x.dt.getDay()]}）`;const a=document.createElement('a');a.textContent=lb;
+    if(KAI_FORM){a.href=KAI_FORM.replace('__DATE__',encodeURIComponent(lb));a.target='_blank';a.rel='noopener'}else{a.href='#';a.onclick=e=>{e.preventDefault();document.getElementById('kaino').textContent='申し込みフォームは準備中です。'}}
+    box.append(a)})})();
 </script>
 </body>
 </html>
