@@ -157,6 +157,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 .core h5{margin:0 0 4px;font-size:14px;font-weight:400;display:flex;align-items:center;gap:6px}
 .core .side.lt h5{color:var(--tsu)}
 .core .side p{margin:0;font-size:15px}
+.core .note1{margin:14px 0 0;font-size:14px;color:var(--sub)}.core .note2{margin:10px 0 0;font-size:14px;color:var(--sub)}
 .core .world{font-family:"Shippori Mincho",serif;font-size:18px;margin:0 0 8px;color:var(--leaf)}
 .core .more{color:var(--sub);font-size:14px;margin:14px 0 0}
 </style>
@@ -516,7 +517,7 @@ function renderCore(){if(!chart||chart.sun==null)return;const g=sg(chart.sun),hs
   const two=h('div','two2');
   const a=h('div','side');const ha=h('h5');ha.innerHTML='<span class="ico"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 20 L9 11 L17 7 L25 10 L28 19 L22 26 L11 26 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 11 L14 16 L22 14 L25 10 M14 16 L11 26 M22 14 L22 26" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/></svg></span>原石のとき';a.append(ha,h('p',null,[SL[g.k][0],hs?HL[hs][0]:''].filter(Boolean).join('。')+'。'));
   const c=h('div','side lt');const hc=h('h5');hc.innerHTML='<span class="ico"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 12 L10 6 L22 6 L27 12 L16 27 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 12 L27 12 M10 6 L13 12 L16 27 L19 12 L22 6 M13 12 L16 6 L19 12" fill="none" stroke="currentColor" stroke-width=".6"/></svg></span>宝石のとき';c.append(hc,h('p',null,[SL[g.k][1],hs?HL[hs][1]:''].filter(Boolean).join('。')+'。'));
-  two.append(a,c);box.append(two);
+  two.append(a,c);box.append(two);box.append(h('p','note1','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。'),h('p','note2','月・水星・金星・火星など、ほかの星の原石と宝石は、「原石と宝石のお話会」で一緒にお話ししましょう。'));
   $('core').classList.remove('hide')}
 function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   b.append(h('h4',null,'つなげて読むと'));
@@ -532,7 +533,7 @@ function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   const GEM='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 12 L10 6 L22 6 L27 12 L16 27 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 12 L27 12 M10 6 L13 12 L16 27 L19 12 L22 6 M13 12 L16 6 L19 12" fill="none" stroke="currentColor" stroke-width=".6"/></svg>';
   const side=(cls,svg,title,i)=>{const d=h('div',cls);const hh=h('h5');hh.append(ico(svg),document.createTextNode(title));d.append(hh);
     const ul=h('ul','cl');[[SIGNS[sk][0],SL[sk][i]],hs?[hs+'ハウス',HL[hs][i]]:null,rx?['逆行',RX[i]]:null].filter(Boolean).forEach(([lb,tx])=>{const li=h('li');li.append(h('span','lb',lb),document.createTextNode(tx));ul.append(li)});d.append(ul);return d};
-  if(k!=='sun')return b;
+  return b;
   two.append(side('side',STONE,'原石のとき',0),side('side lt',GEM,'宝石のとき',1));b.append(two);
   b.append(h('p','meta','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。これは組み立て方の一例なので、自分の経験と照らして、しっくりくる言葉に言いかえてみてください。'));return b}
 function signBox(k){const S=SIGNS[k],T=STX[k],b=h('div','sec2');
