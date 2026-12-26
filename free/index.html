@@ -157,7 +157,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 .core h5{margin:0 0 4px;font-size:14px;font-weight:400;display:flex;align-items:center;gap:6px}
 .core .side.lt h5{color:var(--tsu)}
 .core .side p{margin:0;font-size:15px}
-.corenote{max-width:760px;margin:18px auto 0;padding:0 6px}.corenote .note1{margin:0;font-family:"Shippori Mincho",serif;font-size:17px;line-height:1.8;color:var(--ink)}.corenote .note2{margin:12px 0 0;font-size:15px;line-height:1.8;color:var(--tsu)}
+.corenote{max-width:760px;margin:18px auto 0;padding:0 6px}.corenote .note1{margin:0;font-family:"Shippori Mincho",serif;font-size:17px;line-height:1.8;color:var(--ink)}.corenote .note2{margin:0;font-size:15px;line-height:1.8;color:var(--tsu)}
 .core .world{font-family:"Shippori Mincho",serif;font-size:18px;margin:0 0 8px;color:var(--leaf)}
 .core .more{color:var(--sub);font-size:14px;margin:14px 0 0}
 </style>
@@ -517,7 +517,7 @@ function renderCore(){if(!chart||chart.sun==null)return;const g=sg(chart.sun),hs
   const two=h('div','two2');
   const a=h('div','side');const ha=h('h5');ha.innerHTML='<span class="ico"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 20 L9 11 L17 7 L25 10 L28 19 L22 26 L11 26 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 11 L14 16 L22 14 L25 10 M14 16 L11 26 M22 14 L22 26" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/></svg></span>原石のとき';a.append(ha,h('p',null,SL[g.k][0]));
   const c=h('div','side lt');const hc=h('h5');hc.innerHTML='<span class="ico"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 12 L10 6 L22 6 L27 12 L16 27 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 12 L27 12 M10 6 L13 12 L16 27 L19 12 L22 6 M13 12 L16 6 L19 12" fill="none" stroke="currentColor" stroke-width=".6"/></svg></span>宝石のとき';c.append(hc,h('p',null,SL[g.k][1]));
-  two.append(a,c);box.append(two);const cn=$('corenote');cn.innerHTML='';cn.append(h('p','note1','同じ石の、磨く前と磨いたあとです。原石のときにしんどく出るのも、ちゃんと理由があってのこと。'),h('p','note2','月・水星・金星・火星など、ほかの星の原石と宝石は、「原石と宝石のお話会」で一緒にお話ししましょう。'));
+  two.append(a,c);box.append(two);const cn=$('corenote');cn.innerHTML='';cn.append(h('p','note2','月・水星・金星・火星など、ほかの星の原石と宝石は、「原石と宝石のお話会」で一緒にお話ししましょう。'));
   $('core').classList.remove('hide')}
 function comboBox(k,sk,hs){const b=h('div','sec2 combo');
   b.append(h('h4',null,'つなげて読むと'));
