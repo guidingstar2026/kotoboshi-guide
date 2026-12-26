@@ -439,7 +439,7 @@ function drawWheel(){
   o+=[0,72,144,216,288].map(a=>{const r=Math.PI/180;return `<ellipse cx="${cx+13*Math.cos(a*r)}" cy="${cy+13*Math.sin(a*r)}" rx="15" ry="11" transform="rotate(${a} ${cx+13*Math.cos(a*r)} ${cy+13*Math.sin(a*r)})" fill="none" stroke="var(--tsu)" stroke-width=".8"/>`}).join('')+`<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#d9a520" stroke-width=".8"/>`;
   if(chart){
     if(chart.asc!=null){[['asc',chart.asc],['mc',chart.mc],['dsc',(chart.asc+180)%360],['ic',(chart.mc+180)%360]].forEach(([k,L])=>{const [ax,ay]=pt(L,r1),[bx,by]=pt(L,40);o+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--leaf)" stroke-width="${lit.has(k)?1.4:.6}" stroke-dasharray="${k==='mc'||k==='ic'?'3 3':''}"/>`;
-      const [lx,ly]=pt(L,r2-16),ck=k==='dsc'?'asc':k==='ic'?'mc':k;o+=`<text class="pl" data-k="${ck}" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="${k==='asc'||k==='mc'?11:9}" fill="var(--leaf)" fill-opacity="${k==='asc'||k==='mc'?1:.75}">${k.toUpperCase()}</text>`})}
+      const [lx,ly]=pt(L,r2-16),ck=k;o+=`<text class="pl" data-k="${ck}" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="${k==='asc'||k==='mc'?11:9}" fill="var(--leaf)" fill-opacity="${k==='asc'||k==='mc'?1:.75}">${k.toUpperCase()}</text>`})}
     if(chart.cusps){for(let i=1;i<=12;i++){if(i===1||i===10||i===4||i===7)continue;const [ax,ay]=pt(chart.cusps[i],r2),[bx,by]=pt(chart.cusps[i],44);o+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--sub)" stroke-opacity=".25" stroke-width=".5"/>`}
       for(let i=1;i<=12;i++){const a=chart.cusps[i],b=chart.cusps[i%12+1],mid=a+(((b-a)%360+360)%360)/2;const [nx,ny]=pt(mid,56);o+=`<text x="${nx}" y="${ny}" text-anchor="middle" dominant-baseline="central" font-size="9" fill="var(--sub)" fill-opacity=".7">${i}</text>`}}
     const ks=BK.filter(k=>!['asc','mc'].includes(k)&&chart[k]!=null).sort((a,b)=>chart[a]-chart[b]);
@@ -540,8 +540,14 @@ function signBox(k){const S=SIGNS[k],T=STX[k],b=h('div','sec2');
   b.append(h('h4',null,`${S[0]}とは`),h('p',null,T[3]),h('p','meta',`${T[0]}のサイン · ${T[1]} · 支配星 ${T[2]}`));return b}
 function openDr(k){
   const dr=$('dr');dr.innerHTML='';let name;
-  if(BODIES[k]){const B=BODIES[k];name=B[0];
-    const t=h('h3',null,glyph(k)+' '+B[0]);t.id='drt';dr.append(t);
+  const ANG={dsc:['DSC','ASCの向かい側。生まれた瞬間に、西の地平線に沈んでいったサイン。人との関わり方や、パートナーに求めるものを表します。'],ic:['IC','MCの向かい側。生まれた瞬間に、足もとのいちばん深いところにあったサイン。心のよりどころ、家や家族、ルーツを表します。']};
+  if(ANG[k]){const A=ANG[k];name=A[0];const t=h('h3',null,A[0]);t.id='drt';dr.append(t);
+    const L=chart&&chart.asc!=null?(k==='dsc'?(chart.asc+180)%360:(chart.mc+180)%360):null;
+    if(L!=null){const g=sg(L);dr.append(h('p','my',`あなたの${A[0]}は、${g.name} ${dm(g.d)}`))}else dr.append(h('p','my','生まれた時刻がわかると出せます'));
+    const b1=h('div','sec2');b1.append(h('h4',null,`${A[0]}とは`),h('p',null,A[1]));dr.append(b1);
+    if(L!=null)dr.append(signBox(sg(L).k));
+  }else if(BODIES[k]){const B=BODIES[k];name=B[0];
+    const t=h('h3',null,/^[A-Za-z]+$/.test(B[1])?B[0]:glyph(k)+' '+B[0]);t.id='drt';dr.append(t);
     const has=chart&&chart[k]!=null;
     const hs=has&&!['asc','mc'].includes(k)?houseOf(chart[k]):0;
     if(has){const g=sg(chart[k]);dr.append(h('p','my',`あなたの${B[0]}は、${g.name} ${dm(g.d)}${hs?` · ${hs}ハウス`:''}${chart.rx&&chart.rx[k]?' · 逆行':''}`))}
