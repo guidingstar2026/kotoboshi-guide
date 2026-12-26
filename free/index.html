@@ -129,6 +129,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 <style>
 #sample{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .smp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:760px;margin:0 auto}
+.smp .msgs{display:flex;flex-direction:column;gap:4px}.smp .who{font-size:12px;color:var(--sub);margin-top:10px;letter-spacing:.06em}.smp .who.wu{align-self:flex-end}.smp .who.wa{align-self:flex-start;color:var(--tsu)}
 .smpnote{max-width:760px;margin:0 auto 14px;color:var(--tsu);font-size:15px;line-height:1.8}
 .smpnote b{font-weight:500}
 .inv{max-width:760px;margin:22px auto 0}
@@ -153,7 +154,7 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
 @media(max-width:520px){.core .two2{grid-template-columns:minmax(0,1fr)}}
 .core .side{border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .core .side.lt{border-color:var(--tsu)}
-.core h5{margin:0 0 4px;font-size:14px;font-weight:400}
+.core h5{margin:0 0 4px;font-size:14px;font-weight:400;display:flex;align-items:center;gap:6px}
 .core .side.lt h5{color:var(--tsu)}
 .core .side p{margin:0;font-size:15px}
 .core .world{font-family:"Shippori Mincho",serif;font-size:18px;margin:0 0 8px;color:var(--leaf)}
@@ -166,7 +167,12 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:4px}
     <div class="smp">
       <h2 style="font-size:19px;margin:0 0 12px">AIとの対話（見本）</h2>
       <div class="msgs">
+        <div class="who wa">AI</div>
+        <div class="m a">今、どんな気持ちですか？
+ここまでの時間にあったこと、ふと引っかかったこと、なんでも。</div>
+        <div class="who wu">あなた</div>
         <div class="m u">今日も頼まれた仕事を断れなくて、夜まで作業してた。なんで私、いつもこうなんだろう。</div>
+        <div class="who wa">AI</div>
         <div class="m a">断れなかったんですね。夜まで作業して、体も気持ちも疲れていると思います。まず、それだけ頑張った日だった、ということは置いておきましょう。
 
 見本の方のホロスコープでは、月が乙女座、6ハウスにあります（これは計算した事実です）。
@@ -508,8 +514,8 @@ function renderCore(){if(!chart||chart.sun==null)return;const g=sg(chart.sun),hs
   box.append(h('p','ttl',`太陽 · ${g.name}${hs?` · ${hs}ハウス`:''}`),h('h2',null,'あなたの原石と宝石'));
   const big=h('p','big');const w=ONE[g.k][2];box.append(h('p','world',`世界は、${w}${w.endsWith('まわって')?'見える。':'に見える。'}`));big.innerHTML=`原石のときは、<b>${ONE[g.k][0]}</b>。<br>宝石のときは、<b>${ONE[g.k][1]}</b>。`;box.append(big);
   const two=h('div','two2');
-  const a=h('div','side');a.append(h('h5',null,'原石のとき'),h('p',null,[SL[g.k][0],hs?HL[hs][0]:''].filter(Boolean).join('。')+'。'));
-  const c=h('div','side lt');c.append(h('h5',null,'宝石のとき'),h('p',null,[SL[g.k][1],hs?HL[hs][1]:''].filter(Boolean).join('。')+'。'));
+  const a=h('div','side');const ha=h('h5');ha.innerHTML='<span class="ico"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 20 L9 11 L17 7 L25 10 L28 19 L22 26 L11 26 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9 11 L14 16 L22 14 L25 10 M14 16 L11 26 M22 14 L22 26" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/></svg></span>原石のとき';a.append(ha,h('p',null,[SL[g.k][0],hs?HL[hs][0]:''].filter(Boolean).join('。')+'。'));
+  const c=h('div','side lt');const hc=h('h5');hc.innerHTML='<span class="ico"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M5 12 L10 6 L22 6 L27 12 L16 27 Z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 12 L27 12 M10 6 L13 12 L16 27 L19 12 L22 6 M13 12 L16 6 L19 12" fill="none" stroke="currentColor" stroke-width=".6"/></svg></span>宝石のとき';c.append(hc,h('p',null,[SL[g.k][1],hs?HL[hs][1]:''].filter(Boolean).join('。')+'。'));
   two.append(a,c);box.append(two);
   $('core').classList.remove('hide')}
 function comboBox(k,sk,hs){const b=h('div','sec2 combo');
